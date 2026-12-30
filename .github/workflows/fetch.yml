@@ -10,10 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-python@v5
         with:
-          node-version: 20
-      - run: node fetch.js
+          python-version: '3.12'
+      - run: pip install curl_cffi
+      - run: python fetch.py
         env:
           CLUB_IDS: "41841,37605,200937"
           PLATFORM: "common-gen5"
